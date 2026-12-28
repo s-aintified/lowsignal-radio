@@ -7,7 +7,7 @@
 <title>LOW SIGNAL · Rumor Broadcast Radio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Caveat:wght@500;600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <!-- START: radio styles -->
 <style>
   @property --s1{ syntax:'<color>'; inherits:true; initial-value:#D98E3B; }
@@ -61,8 +61,10 @@
   .is-live .ls-spk::after{ animation:ls-thump .62s ease-out infinite; }
   @keyframes ls-thump{ 0%{ transform:scale(.94); } 14%{ transform:scale(1.13); } 100%{ transform:scale(.94); } }
   .ls-mid{ display:grid; grid-template-columns:minmax(0, 270px) minmax(0, 1fr); gap:26px; align-items:center; }
-  .ls-banner{ position:relative; height:270px; border-radius:26px; overflow:hidden; background:url("images/radio-header.png.jpg") 50% 40%/cover; box-shadow:0 0 0 7px #121115, 0 0 0 9px rgba(255,255,255,.14); }
+  .ls-banner{ position:relative; height:270px; border-radius:26px; overflow:hidden; background:#121115; box-shadow:0 0 0 7px #121115, 0 0 0 9px rgba(255,255,255,.14); }
   .ls-banner::after{ content:""; position:absolute; inset:0; background:linear-gradient(200deg, rgba(70,40,150,.75), rgba(190,50,105,.5)); mix-blend-mode:multiply; opacity:0; transition:opacity 1.2s ease; }
+  .ls-banner img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; opacity:0; transition:opacity .45s ease; }
+  .ls-banner img.on{ opacity:1; }
   .is-late .ls-banner::after{ opacity:1; }
   .ls-title{ margin:0; font:700 68px/.98 'Oswald',sans-serif; letter-spacing:-.005em; text-transform:uppercase; color:#fff; animation:ls-flicker 4.4s infinite; }
   .ls-title .tag{ display:block; margin-top:8px; font:600 29px/1.1 'Caveat',cursive; text-transform:none; letter-spacing:0; color:color-mix(in srgb, var(--s1) 60%, #fff); }
@@ -165,7 +167,7 @@
   .ls-mini{ display:flex; align-items:center; justify-content:center; width:42px; height:42px; padding:0; border:0; border-radius:50%; background:var(--hair-2); }
   .ls-mini:hover{ background:var(--s1); color:#101010; }
 
-  .ls-tapes{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+  .ls-tapes{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:18px; }
   .tape{ --c:var(--s1); position:relative; padding:13px 13px 0; border:1px solid #3A3A41; border-radius:10px; background:linear-gradient(170deg, #34343A, #1B1B1F 60%); color:#E9E7E3; box-shadow:0 10px 24px rgba(0,0,0,.35); }
   .tape.t1{ --c:var(--s2); }
   .tape.t2{ --c:var(--s3); }
@@ -185,11 +187,55 @@
   .ls-tapes .note{ margin:9px 4px 0; font-size:15px; line-height:1.45; color:var(--ink-soft); overflow-wrap:anywhere; }
   .ls-tapes .none{ align-self:center; font-size:16px; line-height:1.55; margin:0; }
 
-  .ls-bub{ position:relative; margin:14px 0 22px; padding:16px 20px 18px; border-radius:24px; color:#121015; background:linear-gradient(120deg, var(--s1), var(--s2)); }
-  .ls-bub::after{ content:""; position:absolute; left:26px; bottom:-15px; width:26px; height:17px; background:var(--s1); clip-path:polygon(0 0, 100% 0, 8% 100%); }
-  .ls-bub .say{ margin:0; font-size:18px; line-height:1.45; font-weight:600; overflow-wrap:anywhere; }
-  .ls-lead .by{ margin:0 0 14px 6px; font-size:15px; color:var(--ink-soft); }
-  .ls-lead .ls-btn{ width:100%; justify-content:center; margin-top:16px; }
+  .ls-wall{ position:relative; margin-top:18px; border-radius:20px; overflow:hidden; color:#170C0D; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.1'%3E%3CfeDistantLight azimuth='50' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)' opacity='.34'/%3E%3C/svg%3E"), linear-gradient(120deg, #B98686, #AC7B7D 60%, #A47476); background-blend-mode:multiply; }
+  .ls-wall-pic{ position:absolute; left:0; top:0; width:430px; height:430px; background:url("https://i.pinimg.com/736x/bb/38/54/bb38540051887bcb7bdb4a230b4a4355.jpg") center/cover; filter:brightness(1.75) saturate(1.05); -webkit-mask-image:linear-gradient(90deg, #000 93%, transparent), linear-gradient(#000 95%, transparent); mask-image:linear-gradient(90deg, #000 93%, transparent), linear-gradient(#000 95%, transparent); -webkit-mask-composite:source-in; mask-composite:intersect; }
+  .ls-wall-in{ position:relative; padding:24px 34px 26px; }
+  .ls-wall-top,.ls-wall #lead{ margin-left:422px; }
+  .ls-wall #lead{ min-height:346px; padding-top:10px; }
+  .ls-wall-top{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+  .ls-wall-top > div{ display:flex; align-items:center; gap:16px; }
+  .ls-wall h2{ margin:0; font:700 21px/1.25 'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; }
+  .ls-wall .ls-btn{ background:#170C0D; color:#F7E9E6; }
+  .ls-wall .say{ margin:0; overflow-wrap:anywhere; text-wrap:pretty; }
+  .ls-wall #lead .say{ font:400 33px/1.28 'Permanent Marker','Caveat',cursive; }
+  .ls-wall #lead .say.long{ font-size:23px; line-height:1.4; }
+  .ls-wall #lead article{ transform:rotate(-1.4deg); transform-origin:left; }
+  .ls-wall .by{ margin:4px 0 10px; font:600 24px/1.2 'Caveat',cursive; color:#170C0D; }
+  .ls-wall .by b{ color:inherit; }
+  .ls-wall #rumor-feed{ columns:3; column-gap:44px; margin-top:14px; }
+  .ls-wall .scr{ break-inside:avoid; padding-bottom:30px; }
+  .ls-wall .scr > div{ transform:rotate(var(--r)); }
+  .ls-wall .scr .say{ font:400 21px/1.35 'Permanent Marker','Caveat',cursive; }
+  .ls-wall .scr:nth-child(2n) .say{ font:700 29px/1.12 'Caveat',cursive; }
+  .ls-wall .ls-react-btn{ min-height:32px; padding:3px 10px; border-color:rgba(23,12,13,.5); background:rgba(255,255,255,.16); color:#170C0D; }
+  .ls-wall .ls-react-btn:hover{ border-color:#170C0D; }
+  .ls-wall .ls-react-btn.reacted{ background:#170C0D; color:#F7E9E6; }
+  .ls-wall .ls-more{ width:auto; border:0; padding:8px 0; color:#170C0D; text-decoration:underline; text-underline-offset:4px; }
+  .ls-wall .ls-note{ color:#170C0D; text-align:left; padding:0; }
+  .ls-wall :focus-visible{ outline-color:#170C0D; }
+
+  .ls-two{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .ls-two + .ls-panel,.ls-deds{ margin-top:18px; }
+  .ls-shot{ display:flex; flex-direction:column; padding-top:0; overflow:hidden; }
+  .ls-shot .pic{ height:250px; flex:none; margin:0 -24px 20px; background-size:cover; }
+  .ls-booth .pic{ background-image:url("https://i.pinimg.com/736x/59/fc/94/59fc94986ac36cb3dcca8adfe86ecc7e.jpg"); background-position:60% 10%; background-size:104%; }
+  .ls-story .pic{ background-image:url("https://i.pinimg.com/1200x/d7/c5/d4/d7c5d41e3c2d509512e7fce3be4e34af.jpg"); background-position:50% 32%; }
+  #sin{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #sin .said{ margin:4px 0 20px; font:600 27px/1.36 'Oswald',sans-serif; overflow-wrap:anywhere; text-wrap:pretty; }
+  #sin .said.long{ font-size:21px; line-height:1.45; }
+  .verdict{ display:flex; flex-wrap:wrap; gap:8px; }
+  .scale{ height:10px; margin-top:14px; border-radius:6px; overflow:hidden; background:#E8505B; }
+  .scale i{ display:block; height:100%; background:#9AD8F2; border-right:3px solid #121115; }
+  .tale{ max-height:260px; overflow:auto; margin-bottom:12px; padding-right:10px; font-size:18px; line-height:1.65; overflow-wrap:anywhere; }
+  .tale b{ font-weight:600; }
+  .tale span{ color:#C9CBD1; }
+  .tale .new{ color:#121115; background:var(--s1); border-radius:4px; padding:1px 5px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .ls-story form{ margin-top:auto; }
+  .ls-in{ display:block; width:100%; min-height:46px; padding:10px 15px; border:1px solid var(--ink-soft); border-radius:24px; background:var(--hair); font-size:16px; }
+  .ls-story .ls-line{ margin-top:10px; }
+  .ls-out{ margin:12px 0 0; font-size:15px; color:var(--ink-soft); }
+  .ls-out:empty{ display:none; }
+  .ls-psst{ height:210px; margin:-24px -24px 18px; background:#9E9399 url("https://i.pinimg.com/736x/2a/8b/8c/2a8b8cc7fc45f90e956b9de094099533.jpg") 50% 100%/auto 210px no-repeat; }
   .ls-by b{ color:var(--ink); font-weight:600; }
   .ls-acts{ display:flex; flex-wrap:wrap; gap:7px; align-items:center; }
   .ls-react-btn{ display:inline-flex; align-items:center; gap:6px; min-height:34px; background:var(--hair); border:1px solid var(--border); border-radius:18px; padding:4px 12px; font-size:14px; color:var(--ink); }
@@ -247,7 +293,14 @@
     .ls-spk{ display:none; }
   }
   @media (max-width:960px){
-    .ls-grid{ grid-template-columns:minmax(0, 1fr); }
+    .ls-grid,.ls-two{ grid-template-columns:minmax(0, 1fr); }
+    .ls-wall-pic{ width:330px; height:330px; }
+    .ls-wall-in{ padding:20px 22px 24px; }
+    .ls-wall-top,.ls-wall #lead{ margin-left:326px; }
+    .ls-wall-top{ flex-wrap:wrap; }
+    .ls-wall #lead{ min-height:240px; }
+    .ls-wall #lead .say{ font-size:25px; }
+    .ls-wall #rumor-feed{ columns:2; }
     .ls-col{ display:contents; }
     .o2{ order:2; } .o3{ order:3; } .o4{ order:4; } .o5{ order:5; } .o6{ order:6; } .o7{ order:7; } .o8{ order:8; }
   }
@@ -259,7 +312,7 @@
     .ls-handle{ border-width:12px; top:-38px; }
     .ls-aerial{ right:52px; top:-66px; height:78px; }
     .ls-mid{ grid-template-columns:minmax(0, 1fr); gap:16px; text-align:center; }
-    .ls-banner{ height:230px; margin:6px; background-position:50% 32%; }
+    .ls-banner{ height:230px; margin:6px; }
     .ls-title{ font-size:52px; }
     .ls-tuner{ gap:12px; margin-top:16px; }
     .ls-knob{ width:46px; height:46px; }
@@ -274,6 +327,15 @@
     .ls-write .ask{ font-size:23px; }
     .ls-write .left{ margin-left:0; width:100%; }
     .ls-tapes{ grid-template-columns:minmax(0, 1fr); }
+    .ls-wall-pic{ position:relative; width:100%; height:auto; aspect-ratio:1; }
+    .ls-wall-in{ padding:8px 18px 26px; }
+    .ls-wall-top,.ls-wall #lead{ margin-left:0; }
+    .ls-wall #lead{ min-height:0; margin-bottom:30px; }
+    .ls-wall-top{ flex-direction:column; align-items:flex-start; }
+    .ls-wall #lead .say{ font-size:26px; }
+    .ls-wall #rumor-feed{ columns:1; }
+    .ls-shot .pic{ height:210px; margin:0 -18px 18px; }
+    #sin .said{ font-size:23px; }
     .ls-head{ flex-wrap:wrap; }
   }
   @media (prefers-reduced-motion:reduce){
@@ -296,7 +358,7 @@
     <div class="ls-face">
       <div class="ls-spk" aria-hidden="true"></div>
       <div class="ls-mid">
-        <div class="ls-banner"></div>
+        <div class="ls-banner" id="faces"></div>
         <div>
           <h1 class="ls-title">Low Signal<span class="tag" id="tagline">rumor broadcast radio</span></h1>
           <p class="ls-callsign" id="callsign"></p>
@@ -352,21 +414,7 @@
       <div class="bar"><button type="button" class="ls-btn" id="goWrite">Start writing</button><button type="button" class="ls-hang" id="copyIt" hidden>Copy it</button><span class="left" id="wrLeft" role="status"></span></div>
     </section>
 <!-- END: write to this -->
-<!-- START: dedications -->
-    <section class="ls-panel o5" aria-labelledby="dedHead">
-      <div class="ls-head"><h2 id="dedHead">Dedications</h2><div><button type="button" class="ls-hang" id="tapeAll" hidden>Play them all</button> <button type="button" class="ls-hang" id="dedBtn">Dedicate a song</button></div></div>
-      <ul class="ls-tapes" id="tapes"></ul>
-      <button type="button" class="ls-more" id="tapeMore" hidden>show the older tapes</button>
-    </section>
-<!-- END: dedications -->
 
-<!-- START: song requests -->
-    <section class="ls-panel o6" aria-labelledby="rqHead">
-      <div class="ls-head"><h2 id="rqHead">Requests</h2><button type="button" class="ls-hang" id="reqBtn">Request a song</button></div>
-      <ul class="ls-list" id="reqs"></ul>
-      <button type="button" class="ls-more" id="reqMore" hidden>show the rest</button>
-    </section>
-<!-- END: song requests -->
   </div>
   <div class="ls-col">
 <!-- START: this song is so -->
@@ -377,20 +425,60 @@
       <form class="ls-line" id="whoForm"><input name="who" maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><button class="ls-btn">It’s them</button></form>
     </section>
 <!-- END: this song is so -->
-<!-- START: breaking rumor -->
-    <section class="ls-panel ls-lead o4 js-rumors" aria-label="Breaking rumor">
-      <div id="lead"><p class="ls-note">loading the rumors…</p></div>
-      <button class="ls-btn" type="button" id="callBtn"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Heard something? Call it in</button>
+
+<!-- START: song requests -->
+    <section class="ls-panel o4" aria-labelledby="rqHead">
+      <div class="ls-head"><h2 id="rqHead">Requests</h2><button type="button" class="ls-hang" id="reqBtn">Request a song</button></div>
+      <ul class="ls-list" id="reqs"></ul>
+      <button type="button" class="ls-more" id="reqMore" hidden>show the rest</button>
     </section>
-<!-- END: breaking rumor -->
-<!-- START: broadcast log -->
-    <section class="ls-panel o8 js-rumors" aria-labelledby="logTitle">
-      <div class="ls-head" id="logHead"><h2 id="logTitle">Broadcast log</h2><button type="button" class="ls-quiet" id="refreshBtn">refresh</button></div>
+<!-- END: song requests -->
+  </div>
+  </div>
+
+<!-- START: the rumor wall -->
+  <section class="ls-wall js-rumors" aria-labelledby="wallHead">
+    <div class="ls-wall-pic" aria-hidden="true"></div>
+    <div class="ls-wall-in">
+      <div class="ls-wall-top"><h2 id="wallHead">The rumor wall</h2><div><button class="ls-btn" type="button" id="callBtn"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>Call one in</button><button type="button" class="ls-quiet" id="refreshBtn">refresh</button></div></div>
+      <div id="lead"><p class="ls-note">reading the wall…</p></div>
       <div id="rumor-feed"></div>
+    </div>
+  </section>
+<!-- END: the rumor wall -->
+
+  <div class="ls-two">
+<!-- START: confession booth -->
+    <section class="ls-panel ls-shot ls-booth" aria-labelledby="sinHead">
+      <div class="pic" aria-hidden="true"></div>
+      <div class="ls-head"><h2 id="sinHead">Confession booth</h2><button type="button" class="ls-quiet" id="sinNext" hidden>next one</button></div>
+      <div id="sin"></div>
+      <form class="ls-line" id="sinForm"><input name="sin" maxlength="240" required autocomplete="off" aria-label="your confession" placeholder="nobody will know it’s you"><button class="ls-btn">Confess</button></form>
+      <p class="ls-out" id="sinOut" role="status"></p>
     </section>
-<!-- END: broadcast log -->
+<!-- END: confession booth -->
+
+<!-- START: pass the story -->
+    <section class="ls-panel ls-shot ls-story" aria-labelledby="taleHead">
+      <div class="pic" aria-hidden="true"></div>
+      <div class="ls-head"><h2 id="taleHead">Pass the story</h2><button type="button" class="ls-quiet" id="taleOld" hidden>last week’s</button></div>
+      <p class="ls-sub">Add one line. Then it’s somebody else’s turn. New story every Monday.</p>
+      <div class="tale" id="tale" tabindex="0" aria-label="The story so far"></div>
+      <p class="ls-sub" id="taleBy"></p>
+      <form id="taleForm"><input class="ls-in" name="line" maxlength="180" required autocomplete="off" aria-label="the next line" placeholder="and then…"><div class="ls-line"><input name="who" maxlength="40" autocomplete="off" aria-label="your name, optional" placeholder="your name (optional)"><button class="ls-btn">Pass it on</button></div></form>
+      <p class="ls-out" id="taleOut" role="status"></p>
+    </section>
+<!-- END: pass the story -->
   </div>
-  </div>
+
+<!-- START: dedications -->
+    <section class="ls-panel" aria-labelledby="dedHead">
+      <div class="ls-head"><h2 id="dedHead">Dedications</h2><div><button type="button" class="ls-hang" id="tapeAll" hidden>Play them all</button> <button type="button" class="ls-hang" id="dedBtn">Dedicate a song</button></div></div>
+      <ul class="ls-tapes" id="tapes"></ul>
+      <button type="button" class="ls-more" id="tapeMore" hidden>show the older tapes</button>
+    </section>
+<!-- END: dedications -->
+
   <div id="ytHost"></div>
 
   <div class="ls-float-badge" id="floatBadge">
@@ -406,11 +494,11 @@
 
 <!-- START: call in, dedicate and request pop-ups -->
 <dialog class="ls-dlg" id="callDlg" aria-labelledby="callTitle">
-  <div class="ls-dlg-top"><h2 id="callTitle">You’re on with Low Signal</h2><p>line 1 · <span id="callTime">0:00</span></p></div>
+  <div class="ls-dlg-top"><div class="ls-psst" aria-hidden="true"></div><h2 id="callTitle">You’re on with Low Signal</h2><p>line 1 · <span id="callTime">0:00</span></p></div>
   <form>
     <label>Code name<input name="who" maxlength="60" required autocomplete="off" placeholder="or your real one, if you’re bold"></label>
     <label>What’d you hear?<textarea name="msg" rows="4" maxlength="600" required></textarea></label>
-    <div class="foot"><button type="button" class="ls-hang">Hang up</button><button class="ls-btn">Put it on air</button></div>
+    <div class="foot"><button type="button" class="ls-hang">Hang up</button><button class="ls-btn">Put it on the wall</button></div>
     <p class="out" role="status"></p>
   </form>
 </dialog>
@@ -456,7 +544,7 @@
   const FORM_MSG = 'entry.1689936270';
   const IDLE_ART = 'https://i.etsystatic.com/50459052/r/il/46638d/7030410083/il_794xN.7030410083_dtco.jpg';
   const HOME = 91.4;
-  const LOG_FIRST = 3;
+  const LOG_FIRST = 6;
   const LATE = [0, 5];
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -598,7 +686,7 @@
     $('timeCurrent').textContent = time(cur);
     if(dur){ $('timeTotal').textContent = time(dur); scrub.max = dur; scrub.value = cur; }
   }
-  let moving = false, dice = -1, bad = {};
+  let shown = '', moving = false, dice = -1, bad = {};
   try{ bad = JSON.parse(store.get('lsr-bad') || '{}') || {}; }catch(e){}
   const dud = id => bad[id] && Date.now() - bad[id] < 7 * 86400000;
   const seen = {};
@@ -614,7 +702,8 @@
   }
   function showCover(id){
     if(id === lastArt) return;
-    lastArt = id;
+    if(shown && shown !== id) nextFace();
+    lastArt = shown = id;
     $('artImg').src = $('discImg').src = artOf(id);
     tune(id);
     readColor(id).then(x => { if(lastArt === id){ songColor = x; paint(); } });
@@ -795,12 +884,11 @@
       return `<button type="button" class="ls-react-btn${on ? ' reacted' : ''}" aria-pressed="${on}" aria-label="${t}" data-id="${r.id}" data-type="${t}">${e} <span class="count">${(tally[r.id] || {})[t] || 0}</span></button>`;
     }).join('') + '</div>';
   }
-  const by = r => `<p class="by ls-by">from <b>${esc(r.who)}</b>${r.when ? ' · ' + esc(r.when) : ''}</p>`;
   function drawRumors(){
     const [top, ...rest] = rumors;
-    $('lead').innerHTML = top ? `<article><h2>Breaking rumor</h2><div class="ls-bub"><p class="say">${esc(top.msg)}</p></div>${by(top)}${acts(top)}</article>` : '<p class="ls-note">Nobody’s talking yet. Be the first.</p>';
-    $('logHead').hidden = false;
-    $('rumor-feed').innerHTML = rest.length ? (all ? rest : rest.slice(0, LOG_FIRST)).map(r => `<article class="ls-row"><div><p class="say">${esc(r.msg)}</p>${by(r)}</div>${acts(r)}</article>`).join('') + (!all && rest.length > LOG_FIRST ? '<button type="button" class="ls-more">show the older ones</button>' : '') : top ? '<p class="ls-note">Older rumors land here.</p>' : '';
+    const sign = r => `<p class="by">${esc(r.who)}${r.when ? ', ' + esc(r.when) : ''}</p>`;
+    $('lead').innerHTML = top ? `<article><p class="say${top.msg.length > 170 ? ' long' : ''}">${esc(top.msg)}</p>${sign(top)}${acts(top)}</article>` : '<p class="ls-note">The wall’s clean. Fix that.</p>';
+    $('rumor-feed').innerHTML = (all ? rest : rest.slice(0, LOG_FIRST)).map((r, i) => `<article class="scr" style="--r:${[1.1, -1.6, -.7, 1.7][i % 4]}deg"><div><p class="say">${esc(r.msg)}</p>${sign(r)}${acts(r)}</div></article>`).join('') + (!all && rest.length > LOG_FIRST ? '<button type="button" class="ls-more">read the older ones</button>' : '');
   }
   function load(){
     return Promise.all([getRumors(), getTally().catch(() => tally)]).then(([r, t]) => {
@@ -810,6 +898,8 @@
       drawTapes();
       drawSong();
       drawReqs();
+      drawStory();
+      drawSin();
       return r;
     });
   }
@@ -1045,6 +1135,109 @@
   };
   drawSong();
 
+  const CENTRAL = 21600000, WEEK = 604800000;
+  const weekNo = Math.floor((Date.now() - Date.UTC(2026, 11, 21) - CENTRAL) / WEEK);
+  const STARTS = [
+    'The invitation said black tie, no phones, and don’t tell your husband.',
+    'By the time the ambulance came, everybody had already agreed on the story.',
+    'Nobody could remember who invited the man in the green coat.',
+    'She got the job, the apartment and the dog, all of which belonged to somebody else.',
+    'The wedding was at four. At three, the groom was on the roof with the wrong bridesmaid.',
+    'There were six people at dinner and seven plates in the sink.',
+    'He’d been dead for two years, which is why the voicemail was a problem.',
+    'The bar only had one rule, and at 11:42 somebody broke it.',
+    'They found the car at the lake with the radio still on.',
+    'Everybody on the fourth floor knew what was in 4C. Nobody had told the new tenant.',
+    'It started as a lie to get out of brunch.',
+    'The motel had one room left, one bed, and a very nosy clerk.',
+    'Somebody had been answering her mail.',
+    'The psychic took one look at them, gave the money back and locked the door.',
+    'On the third day of the blackout, somebody finally knocked.',
+    'The will was four words long, and one of them was a name nobody knew.',
+    'He came back to town with a new last name and the same bad habits.',
+    'She hired him to follow her husband. He quit after one night and wouldn’t say why.',
+    'There’s a photo of the four of them. Only three will talk about it.',
+    'The elevator stopped between nine and ten, and one of them started laughing.'
+  ];
+  const startOf = w => STARTS[((w % STARTS.length) + STARTS.length) % STARTS.length];
+  const linesOf = w => Object.keys(tally).filter(k => k.startsWith('sty~' + w + '~')).map(k => k.split('~')).filter(p => p[3]).sort((a, b) => a[2] - b[2]);
+  let storyWeek = weekNo;
+  function drawStory(jump){
+    const L = linesOf(storyWeek), box = $('tale'), old = storyWeek !== weekNo, last = L[L.length - 1];
+    box.innerHTML = `<b>${esc(startOf(storyWeek))}</b> ` + L.map((p, i) => `<span${i === L.length - 1 && !old ? ' class="new"' : ''} title="${esc(p[4] || 'anonymous')}">${esc(p[3])}</span>`).join(' ');
+    $('taleBy').textContent = old ? 'Last week’s, finished by ' + L.length + (L.length === 1 ? ' line.' : ' lines.') : last ? 'Last line: ' + (last[4] || 'anonymous') + '. ' + L.length + (L.length === 1 ? ' line' : ' lines') + ' so far.' : 'Nobody’s touched it yet. You’re first.';
+    $('taleForm').hidden = old;
+    $('taleOld').textContent = old ? 'back to this week' : 'last week’s';
+    $('taleOld').hidden = !old && !linesOf(weekNo - 1).length;
+    if(jump !== false) box.scrollTop = box.scrollHeight;
+  }
+  $('taleOld').onclick = () => { storyWeek = storyWeek === weekNo ? weekNo - 1 : weekNo; drawStory(); };
+  $('taleForm').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target, out = $('taleOut'), line = c(squish(f.elements.line.value), 180), who = c(squish(f.elements.who.value), 40);
+    if(!line) return;
+    out.textContent = 'checking the last line…';
+    f.querySelector('button').disabled = true;
+    getTally().then(t => {
+      tally = t || tally;
+      const L = linesOf(weekNo), last = L[L.length - 1];
+      if(last && store.get('lsr-line') === last.join('~')){ out.textContent = 'You wrote the last one. Let somebody else go.'; drawStory(); return; }
+      const id = ['sty', weekNo, Math.floor(Date.now() / 1000), /[.!?…”"’']$/.test(line) ? line : line + '.', who].join('~');
+      return vote(id, 'fire', 'add').then(t => {
+        if(!t || !t[id]) throw 0;
+        tally = t;
+        store.set('lsr-line', id);
+        f.elements.line.value = '';
+        out.textContent = 'It’s in. Somebody else’s problem now.';
+        drawStory();
+      });
+    }).catch(() => { out.textContent = 'That didn’t go through. Try it again.'; }).then(() => { f.querySelector('button').disabled = false; });
+  };
+
+  let sinAt = 0, sinId = '';
+  const sins = () => Object.keys(tally).filter(k => k.startsWith('sin~')).map(k => Object.assign(k.split('~'), { key:k })).filter(p => p[2]).sort((a, b) => b[1] - a[1]);
+  function drawSin(){
+    const L = sins(), p = L.find(x => x.key === sinId) || L[sinAt % (L.length || 1)], box = $('sin');
+    $('sinNext').hidden = L.length < 2;
+    if(!p){ box.innerHTML = '<p class="said">The booth’s empty. Go first. We don’t know it’s you.</p>'; return; }
+    sinId = p.key;
+    const ok = fire(p.key), hell = fire(p.key, 'skull'), all = ok + hell, mineIs = did(p.key) ? 'fire' : did(p.key, 'skull') ? 'skull' : '';
+    box.innerHTML = `<p class="said${p[2].length > 110 ? ' long' : ''}">${esc(p[2])}</p><div class="verdict"><button type="button" class="ls-chip${mineIs === 'fire' ? ' on' : ''}" data-sin="fire" aria-pressed="${mineIs === 'fire'}">😇 forgiven${mineIs ? ' <b>' + ok + '</b>' : ''}</button><button type="button" class="ls-chip${mineIs === 'skull' ? ' on' : ''}" data-sin="skull" aria-pressed="${mineIs === 'skull'}">😈 straight to hell${mineIs ? ' <b>' + hell + '</b>' : ''}</button></div>${mineIs ? `<div class="scale" role="img" aria-label="${Math.round(hell / all * 100)} percent say hell"><i style="width:${ok / all * 100}%"></i></div>` : ''}`;
+  }
+  $('sin').onclick = e => {
+    const b = e.target.closest('[data-sin]');
+    if(!b) return;
+    const t = b.dataset.sin, o = t === 'fire' ? 'skull' : 'fire';
+    if(did(sinId, o)) tap(sinId, o, () => {});
+    if(tap(sinId, t, drawSin)) burst($('sin').querySelector(`[data-sin="${t}"]`), t === 'fire' ? '😇' : '🔥');
+  };
+  $('sinNext').onclick = () => { const L = sins(), i = L.findIndex(x => x.key === sinId); sinAt = (i + 1) % L.length; sinId = L[sinAt].key; drawSin(); };
+  $('sinForm').onsubmit = e => {
+    e.preventDefault();
+    const box = e.target.elements.sin, b = e.target.querySelector('button'), out = $('sinOut'), text = c(squish(box.value), 240);
+    if(!text) return;
+    b.disabled = true;
+    out.textContent = 'closing the curtain…';
+    const id = ['sin', Math.floor(Date.now() / 1000), text].join('~');
+    vote(id, 'eyes', 'add').then(t => {
+      if(!t || !t[id]) throw 0;
+      tally = t;
+      sinId = id;
+      box.value = '';
+      out.textContent = 'It’s out there. We never saw you.';
+      drawSin();
+    }).catch(() => { out.textContent = 'That didn’t go through. Try it again.'; }).then(() => { b.disabled = false; });
+  };
+
+  const FACES = ['images/radio-header.png.jpg', 'https://i.pinimg.com/736x/14/13/d0/1413d0e2a56ccdd8a3e3eba6ec55d74c.jpg', 'https://i.pinimg.com/1200x/47/63/bf/4763bf423c4a44f65c41e51cdb75b215.jpg', 'https://i.pinimg.com/1200x/d7/c5/d4/d7c5d41e3c2d509512e7fce3be4e34af.jpg'];
+  let faceAt = 0;
+  function nextFace(){
+    const im = $('faces').children;
+    faceAt = (faceAt + 1) % im.length;
+    [...im].forEach((x, i) => x.classList.toggle('on', i === faceAt));
+  }
+  $('faces').innerHTML = FACES.map((u, i) => `<img src="${u}" alt=""${i ? '' : ' class="on"'}>`).join('');
+
   function wire(dlg, btn, send){
     const form = dlg.querySelector('form'), go = form.querySelector('.ls-btn'), out = form.querySelector('.out');
     btn.addEventListener('click', () => { out.textContent = ''; go.disabled = false; dlg.showModal(); });
@@ -1079,7 +1272,7 @@
     fetch(FORM + 'formResponse', { method:'POST', mode:'no-cors', body:data }).then(() => {
       let tries = 0;
       const look = () => setTimeout(() => load().catch(() => []).then(r => {
-        if(r.some(x => !old.has(x.id) && squish(x.msg) === v.msg)){ say('You’re on the air.'); done(); }
+        if(r.some(x => !old.has(x.id) && squish(x.msg) === v.msg)){ say('It’s on the wall.'); done(); }
         else if(++tries < 4) look();
         else { say('Sent, but it hasn’t shown up yet. Give it a minute, then hit refresh.'); }
       }), 1500 + tries * 1200);
