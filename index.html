@@ -48,8 +48,9 @@
   .ls-panel h2,.ls-lead h2{ margin:0; font:700 21px/1.25 'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; color:var(--ink); }
   .ls-sub{ margin:5px 0 14px; font-size:14px; line-height:1.45; color:var(--ink-soft); }
   .ls-head{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px; }
-  .ls-grid{ display:grid; grid-template-columns:minmax(0, 1.72fr) minmax(0, 1fr); gap:18px; margin-top:18px; align-items:start; }
-  .ls-col{ display:grid; gap:18px; }
+  .ls-grid{ display:grid; grid-template-columns:minmax(0, 1.72fr) minmax(0, 1fr); gap:18px; margin-top:18px; }
+  .ls-col{ display:flex; flex-direction:column; gap:18px; }
+  .ls-col > :last-child{ flex:1; }
 
   .ls-top{ position:relative; margin-top:76px; padding:24px 26px 20px; border-radius:44px; background:linear-gradient(175deg, color-mix(in srgb, var(--s1) 46%, #26242C), color-mix(in srgb, var(--s2) 24%, #141318) 70%); box-shadow:inset 0 2px 0 rgba(255,255,255,.22), inset 0 -8px 18px rgba(0,0,0,.4), 0 26px 60px rgba(0,0,0,.45); }
   .ls-handle{ position:absolute; left:24%; right:24%; top:-46px; height:58px; z-index:-1; border:15px solid color-mix(in srgb, var(--s2) 26%, #2B2932); border-bottom:0; border-radius:34px 34px 0 0; }
@@ -188,25 +189,23 @@
   .ls-tapes .none{ align-self:center; font-size:16px; line-height:1.55; margin:0; }
 
   .ls-wall{ position:relative; isolation:isolate; margin-top:18px; border-radius:20px; overflow:hidden; color:#170C0D; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' seed='4'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.1'%3E%3CfeDistantLight azimuth='50' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)' opacity='.34'/%3E%3C/svg%3E"), linear-gradient(120deg, #B98686, #AC7B7D 60%, #A47476); background-blend-mode:multiply; }
-  .ls-wall-pic{ position:absolute; left:0; top:0; width:430px; height:430px; background:url("https://i.pinimg.com/736x/bb/38/54/bb38540051887bcb7bdb4a230b4a4355.jpg") center/cover; filter:grayscale(1) brightness(5) contrast(1.8); mix-blend-mode:multiply; }
-  .ls-wall-in{ position:relative; padding:24px 34px 26px; }
-  .ls-wall-top,.ls-wall #lead{ margin-left:422px; }
-  .ls-wall #lead{ min-height:346px; padding-top:10px; }
-  .ls-wall-top{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+  .ls-wall-pic{ position:absolute; left:0; top:0; width:300px; height:300px; background:url("https://i.pinimg.com/736x/bb/38/54/bb38540051887bcb7bdb4a230b4a4355.jpg") center/cover; filter:grayscale(1) brightness(5) contrast(1.8); mix-blend-mode:multiply; }
+  .ls-wall-in{ position:relative; min-height:300px; padding:18px 26px 6px 318px; }
+  .ls-wall-top{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:12px; }
   .ls-wall-top > div{ display:flex; align-items:center; gap:16px; }
   .ls-wall h2{ margin:0; font:700 21px/1.25 'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.02em; }
   .ls-wall .ls-btn{ background:#170C0D; color:#F7E9E6; }
   .ls-wall .say{ margin:0; overflow-wrap:anywhere; text-wrap:pretty; }
-  .ls-wall #lead .say{ font:400 33px/1.28 'Permanent Marker','Caveat',cursive; }
-  .ls-wall #lead .say.long{ font-size:23px; line-height:1.4; }
-  .ls-wall #lead article{ transform:rotate(-1.4deg); transform-origin:left; }
-  .ls-wall .by{ margin:4px 0 10px; font:600 24px/1.2 'Caveat',cursive; color:#170C0D; }
+  .ls-wall #lead .say{ font:400 23px/1.3 'Permanent Marker','Caveat',cursive; }
+  .ls-wall #lead .say.long{ font-size:19px; line-height:1.4; }
+  .ls-wall #lead article{ margin-top:16px; transform:rotate(-.8deg); transform-origin:left; }
+  .ls-wall .by{ margin:2px 0 7px; font:600 20px/1.2 'Caveat',cursive; color:#170C0D; }
   .ls-wall .by b{ color:inherit; }
-  .ls-wall #rumor-feed{ columns:3; column-gap:44px; margin-top:14px; }
-  .ls-wall .scr{ break-inside:avoid; padding-bottom:30px; }
+  .ls-wall #rumor-feed{ columns:3; column-gap:30px; margin-top:20px; }
+  .ls-wall .scr{ break-inside:avoid; padding-bottom:18px; }
   .ls-wall .scr > div{ transform:rotate(var(--r)); }
-  .ls-wall .scr .say{ font:400 21px/1.35 'Permanent Marker','Caveat',cursive; }
-  .ls-wall .scr:nth-child(2n) .say{ font:700 29px/1.12 'Caveat',cursive; }
+  .ls-wall .scr .say{ font:400 16px/1.35 'Permanent Marker','Caveat',cursive; }
+  .ls-wall .scr:nth-child(2n) .say{ font:700 23px/1.1 'Caveat',cursive; }
   .ls-wall .ls-react-btn{ min-height:32px; padding:3px 10px; border-color:rgba(23,12,13,.5); background:rgba(255,255,255,.16); color:#170C0D; }
   .ls-wall .ls-react-btn:hover{ border-color:#170C0D; }
   .ls-wall .ls-react-btn.reacted{ background:#170C0D; color:#F7E9E6; }
@@ -215,16 +214,74 @@
   .ls-wall :focus-visible{ outline-color:#170C0D; }
 
   .ls-two{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px; }
+  .ls-prop{ display:none; }
+  @media (min-width:1590px){
+    .ls-prop{ --gut:calc((100vw - 1180px) / 2); position:fixed; z-index:2; display:block; padding:0; border:0; background:none; color:#EDEBF1; }
+    .ls-prop svg{ display:block; margin:0 auto; overflow:visible; }
+    .ls-prop span{ display:block; margin-top:4px; font-size:14px; line-height:1.3; text-align:center; text-shadow:0 1px 6px #000; }
+    .ls-lamp{ left:calc(var(--gut) / 2 - 86px); bottom:14px; width:172px; }
+  }
+  .ls-lamp svg{ filter:drop-shadow(0 0 34px var(--s1)); }
+  .ls-lamp .liq{ fill:color-mix(in srgb, var(--s2) 62%, #12101A); }
+  .ls-lamp .wax{ fill:var(--s1); }
+  .ls-lamp .w1,.ls-lamp .w2,.ls-lamp .w3,.ls-lamp .w4{ animation:ls-wax 13s ease-in-out infinite; }
+  .ls-lamp .w2{ animation-duration:9.5s; animation-delay:-4s; }
+  .ls-lamp .w3{ animation-duration:17s; animation-delay:-9s; }
+  .ls-lamp .w4{ animation-duration:11s; animation-delay:-7s; }
+  @keyframes ls-wax{ 0%,100%{ transform:translateY(12px); } 50%{ transform:translateY(-176px); } }
+  .ls-lamp:hover svg{ filter:drop-shadow(0 0 56px var(--s1)); }
+
+  .mug{ display:inline-block; width:24px; height:24px; margin-left:-6px; border-radius:50%; object-fit:cover; }
+  .mug.big{ flex:none; width:46px; height:46px; margin:0; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; background:var(--hair-2); }
+  .has-pick{ position:relative; }
+  .ls-pick{ position:absolute; z-index:30; padding:6px; border:1px solid var(--ink-soft); border-radius:16px; background:#17161B; box-shadow:0 14px 34px rgba(0,0,0,.6); }
+  .ls-pick div{ display:flex; align-items:center; gap:10px; padding:6px 8px; border-radius:11px; font-size:16px; font-weight:500; cursor:pointer; }
+  .ls-pick div:hover,.ls-pick .on{ background:var(--hair-2); }
+  .ls-pick .mug.big{ width:34px; height:34px; font-size:15px; }
+  .ls-now,.ls-text ul{ list-style:none; margin:0; padding:0; }
+  .ls-now li{ display:flex; align-items:center; gap:13px; padding:10px 0; border-top:1px solid var(--hair-2); }
+  .ls-now li:first-child{ border:0; padding-top:0; }
+  .ls-now a{ min-width:0; text-decoration:none; font-size:16px; line-height:1.4; color:var(--ink-soft); overflow-wrap:anywhere; }
+  .ls-now a:hover b{ text-decoration:underline; text-underline-offset:3px; }
+  .ls-now a b{ font-weight:600; color:var(--ink); }
+  .ls-now small{ display:block; font-size:14px; }
+  .solo{ font-size:16px; color:var(--ink-soft); }
+  .ls-text{ display:flex; flex-direction:column; align-items:stretch; }
+  .ls-text .in{ align-self:flex-start; max-width:84%; margin:0 0 18px; padding:12px 18px; border-radius:22px 22px 22px 6px; background:#34333B; font-size:19px; line-height:1.4; }
+  .ls-text li{ display:flex; flex-direction:column; align-items:flex-end; margin-bottom:14px; }
+  .ls-text .bub{ max-width:84%; padding:11px 17px; border-radius:22px 22px 6px 22px; background:var(--s1); color:#121115; font-size:17px; font-weight:500; line-height:1.4; overflow-wrap:anywhere; }
+  .ls-text .who{ display:flex; align-items:center; gap:8px; margin-top:6px; font-size:14px; color:var(--ink-soft); }
+  .ls-text .who .mug{ margin:0; }
+  .ls-text .who .ls-chip{ min-height:32px; padding:3px 11px; font-size:14px; color:var(--ink); }
+  .ls-text li.solo{ align-items:flex-start; }
+  .ls-text form{ margin-top:auto; }
+  .ls-text .ls-line{ margin-top:10px; }
+  .ls-text .ls-quiet{ align-self:flex-end; }
   .ls-two + .ls-panel,.ls-deds{ margin-top:18px; }
   .ls-shot{ display:flex; flex-direction:column; padding-top:0; overflow:hidden; }
-  .ls-shot .pic{ height:250px; flex:none; margin:0 -24px 20px; background-size:cover; }
-  .ls-booth .pic{ background-image:url("https://i.pinimg.com/736x/59/fc/94/59fc94986ac36cb3dcca8adfe86ecc7e.jpg"); background-position:60% 10%; background-size:104%; }
+  .ls-shot .pic{ height:210px; flex:none; margin:0 -24px 20px; background-size:cover; }
   .ls-story .pic{ background-image:url("https://i.pinimg.com/1200x/d7/c5/d4/d7c5d41e3c2d509512e7fce3be4e34af.jpg"); background-position:50% 32%; }
-  #sin{ flex:1; display:flex; flex-direction:column; justify-content:center; }
-  #sin .said{ margin:4px 0 20px; font:600 27px/1.36 'Oswald',sans-serif; overflow-wrap:anywhere; text-wrap:pretty; }
-  #sin .said.long{ font-size:21px; line-height:1.45; }
+  .ls-booth{ position:relative; display:flex; flex-direction:column; padding-top:66px; overflow:hidden; background:linear-gradient(90deg, rgba(0,0,0,.5), transparent 16% 84%, rgba(0,0,0,.5)), repeating-linear-gradient(90deg, #4A0C16 0, #8E1D2C 17px, #A52737 24px, #6B1420 38px, #4A0C16 46px); color:#FBEFEA; }
+  .ls-booth::before{ content:""; position:absolute; left:0; right:0; top:0; height:54px; background:radial-gradient(circle at 50% 0, #B02C3D 0 30px, #7A1826 44px, #3D0912 50px, transparent 51px) 0 0/92px 54px repeat-x; filter:drop-shadow(0 6px 7px rgba(0,0,0,.5)); }
+  .ls-booth h2{ color:#FBEFEA; }
+  .ls-booth .ls-head{ margin-bottom:12px; }
+  .booth-in{ flex:1; display:grid; grid-template-columns:minmax(0, 210px) minmax(0, 1fr); gap:22px; min-height:370px; }
+  .grille{ position:relative; border:11px solid #3A1E12; border-radius:120px 120px 10px 10px; overflow:hidden; background:#1B0E0A url("https://i.pinimg.com/736x/59/fc/94/59fc94986ac36cb3dcca8adfe86ecc7e.jpg") 49% 18%/auto 128%; box-shadow:0 0 0 3px #6E3F26, 0 14px 30px rgba(0,0,0,.5); }
+  .grille::after{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(45deg, #3A1E12 0 4px, transparent 4px 30px), repeating-linear-gradient(-45deg, #4B2818 0 4px, transparent 4px 30px); box-shadow:inset 0 0 38px rgba(0,0,0,.75); }
+  #sin{ display:flex; flex-direction:column; gap:16px; }
+  #sin .said{ flex:1; display:flex; align-items:center; margin:0; padding:20px 22px; border-radius:6px 26px 26px 26px; background:#FBEFEA; color:#2B0A10; font:700 31px/1.18 'Caveat',cursive; overflow-wrap:anywhere; }
+  #sin .said.long{ font-size:25px; }
+  .ls-booth .verdict{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ls-booth .ls-chip{ justify-content:center; padding:6px 4px; white-space:nowrap; min-height:50px; border-radius:14px; border-color:rgba(251,239,234,.4); background:rgba(28,4,9,.6); color:#FBEFEA; font-weight:600; text-align:center; }
+  .ls-booth .ls-chip:hover{ border-color:#FBEFEA; }
+  .ls-booth .ls-chip.on{ background:#FBEFEA; color:#2B0A10; }
+  .ls-booth .ls-line{ margin-top:18px; }
+  .ls-booth .ls-line input{ border-color:rgba(251,239,234,.55); background:rgba(28,4,9,.62); }
+  .ls-booth .ls-line input::placeholder{ color:#E3C6C2; }
+  .ls-booth .ls-btn{ background:#FBEFEA; color:#2B0A10; }
+  .ls-booth .ls-out{ color:#FBEFEA; }
   .verdict{ display:flex; flex-wrap:wrap; gap:8px; }
-  .scale{ height:10px; margin-top:14px; border-radius:6px; overflow:hidden; background:#E8505B; }
+  .scale{ height:12px; margin-top:-4px; border-radius:6px; overflow:hidden; background:#E8505B; }
   .scale i{ display:block; height:100%; background:#9AD8F2; border-right:3px solid #121115; }
   .tale{ max-height:260px; overflow:auto; margin-bottom:12px; padding-right:10px; font-size:18px; line-height:1.65; overflow-wrap:anywhere; }
   .tale b{ font-weight:600; }
@@ -294,12 +351,10 @@
   }
   @media (max-width:960px){
     .ls-grid,.ls-two{ grid-template-columns:minmax(0, 1fr); }
-    .ls-wall-pic{ width:330px; height:330px; }
-    .ls-wall-in{ padding:20px 22px 24px; }
-    .ls-wall-top,.ls-wall #lead{ margin-left:326px; }
+    .ls-col > *{ flex:none !important; }
+    .ls-wall-pic{ width:270px; height:270px; }
+    .ls-wall-in{ padding-left:288px; }
     .ls-wall-top{ flex-wrap:wrap; }
-    .ls-wall #lead{ min-height:240px; }
-    .ls-wall #lead .say{ font-size:25px; }
     .ls-wall #rumor-feed{ columns:2; }
     .ls-col{ display:contents; }
     .o2{ order:2; } .o3{ order:3; } .o4{ order:4; } .o5{ order:5; } .o6{ order:6; } .o7{ order:7; } .o8{ order:8; }
@@ -328,14 +383,15 @@
     .ls-write .left{ margin-left:0; width:100%; }
     .ls-tapes{ grid-template-columns:minmax(0, 1fr); }
     .ls-wall-pic{ position:relative; width:100%; height:auto; aspect-ratio:1; }
-    .ls-wall-in{ padding:8px 18px 26px; }
-    .ls-wall-top,.ls-wall #lead{ margin-left:0; }
-    .ls-wall #lead{ min-height:0; margin-bottom:30px; }
+    .ls-wall-in{ padding:8px 18px 12px; }
     .ls-wall-top{ flex-direction:column; align-items:flex-start; }
-    .ls-wall #lead .say{ font-size:26px; }
     .ls-wall #rumor-feed{ columns:1; }
     .ls-shot .pic{ height:210px; margin:0 -18px 18px; }
-    #sin .said{ font-size:23px; }
+    .ls-booth{ padding-top:68px; }
+    .ls-shot{ padding-top:0; }
+    .booth-in{ grid-template-columns:minmax(0, 1fr); min-height:0; }
+    .grille{ height:210px; background-size:cover; background-position:50% 14%; }
+    #sin .said{ min-height:120px; font-size:27px; }
     .ls-head{ flex-wrap:wrap; }
   }
   @media (prefers-reduced-motion:reduce){
@@ -350,6 +406,23 @@
 <div id="station">
 <div class="ls-sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="ls-floor" id="bars" aria-hidden="true"></div>
+<!-- START: side props -->
+<button type="button" class="ls-prop ls-lamp" id="lamp" aria-label="change the vibe">
+  <svg viewBox="0 0 160 380" width="160" height="380" aria-hidden="true">
+    <defs>
+      <clipPath id="glass"><path d="M56 40h48l24 210H32z"/></clipPath>
+      <filter id="goo"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter>
+      <linearGradient id="metal"><stop offset="0" stop-color="#3B3943"/><stop offset=".35" stop-color="#C9C7D2"/><stop offset=".6" stop-color="#77747F"/><stop offset="1" stop-color="#2C2A33"/></linearGradient>
+    </defs>
+    <path class="liq" d="M56 40h48l24 210H32z"/>
+    <g clip-path="url(#glass)"><g class="wax" filter="url(#goo)"><ellipse cx="80" cy="252" rx="46" ry="20"/><ellipse cx="80" cy="36" rx="22" ry="10"/><circle class="w1" cx="76" cy="230" r="19"/><circle class="w2" cx="90" cy="230" r="13"/><circle class="w3" cx="68" cy="230" r="15"/><circle class="w4" cx="84" cy="230" r="9"/></g></g>
+    <path d="M62 48h8l-16 196h-10z" fill="#fff" opacity=".2"/>
+    <path d="M62 8h36l7 34H55z" fill="url(#metal)"/>
+    <path d="M30 248h100l-22 50 26 66q-54 14-108 0l26-66z" fill="url(#metal)"/>
+  </svg>
+  <span id="lampWord"></span>
+</button>
+<!-- END: side props -->
 <div class="ls-wrap">
 
 <!-- START: header and dial -->
@@ -422,7 +495,7 @@
       <h2 id="whoHead"><span id="whoSong">This song</span> is so <em id="whoTop">&nbsp;</em></h2>
       <p class="ls-sub">Every song gets its own answer. Name a character, or tap to agree.</p>
       <div class="names" id="names"></div>
-      <form class="ls-line" id="whoForm"><input name="who" maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><button class="ls-btn">It’s them</button></form>
+      <form class="ls-line" id="whoForm"><input name="who" data-cast maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><button class="ls-btn">It’s them</button></form>
     </section>
 <!-- END: this song is so -->
 
@@ -449,10 +522,9 @@
 
   <div class="ls-two">
 <!-- START: confession booth -->
-    <section class="ls-panel ls-shot ls-booth" aria-labelledby="sinHead">
-      <div class="pic" aria-hidden="true"></div>
+    <section class="ls-panel ls-booth" aria-labelledby="sinHead">
       <div class="ls-head"><h2 id="sinHead">Confession booth</h2><button type="button" class="ls-quiet" id="sinNext" hidden>next one</button></div>
-      <div id="sin"></div>
+      <div class="booth-in"><div class="grille" aria-hidden="true"></div><div id="sin"></div></div>
       <form class="ls-line" id="sinForm"><input name="sin" maxlength="240" required autocomplete="off" aria-label="your confession" placeholder="nobody will know it’s you"><button class="ls-btn">Confess</button></form>
       <p class="ls-out" id="sinOut" role="status"></p>
     </section>
@@ -465,10 +537,32 @@
       <p class="ls-sub">Add one line. Then it’s somebody else’s turn. New story every Monday.</p>
       <div class="tale" id="tale" tabindex="0" aria-label="The story so far"></div>
       <p class="ls-sub" id="taleBy"></p>
-      <form id="taleForm"><input class="ls-in" name="line" maxlength="180" required autocomplete="off" aria-label="the next line" placeholder="and then…"><div class="ls-line"><input name="who" maxlength="40" autocomplete="off" aria-label="your name, optional" placeholder="your name (optional)"><button class="ls-btn">Pass it on</button></div></form>
+      <form id="taleForm"><input class="ls-in" name="line" maxlength="180" required autocomplete="off" aria-label="the next line" placeholder="and then…"><div class="ls-line"><input name="who" data-cast maxlength="40" autocomplete="off" aria-label="your name, optional" placeholder="your name (optional)"><button class="ls-btn">Pass it on</button></div></form>
       <p class="ls-out" id="taleOut" role="status"></p>
     </section>
 <!-- END: pass the story -->
+  </div>
+
+  <div class="ls-two">
+<!-- START: unknown number -->
+    <section class="ls-panel ls-text" aria-labelledby="txtHead">
+      <h2 id="txtHead">Unknown number</h2>
+      <p class="ls-sub">Your character just got this. What do they say back? New one every Monday.</p>
+      <p class="in" id="txtIn"></p>
+      <ul id="txtOut"></ul>
+      <button type="button" class="ls-quiet" id="txtMore" hidden>see the rest</button>
+      <form id="txtForm"><input class="ls-in" name="reply" maxlength="200" required autocomplete="off" aria-label="the reply" placeholder="their reply"><div class="ls-line"><input name="who" data-cast maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><button class="ls-btn">Send</button></div></form>
+      <p class="ls-out" id="txtSay" role="status"></p>
+    </section>
+<!-- END: unknown number -->
+
+<!-- START: now posting -->
+    <section class="ls-panel" aria-labelledby="nowHead">
+      <h2 id="nowHead">Now posting</h2>
+      <p class="ls-sub">Live from the board.</p>
+      <ul class="ls-now" id="nowList"></ul>
+    </section>
+<!-- END: now posting -->
   </div>
 
 <!-- START: dedications -->
@@ -506,8 +600,8 @@
   <div class="ls-dlg-top"><h2 id="dedTitle">Dedicate a song</h2><p>It goes on a tape here, and in The Static too.</p></div>
   <form>
     <div class="two">
-      <label>From<input name="from" maxlength="60" autocomplete="off" placeholder="anonymous"></label>
-      <label>To<input name="to" maxlength="60" required autocomplete="off"></label>
+      <label>From<input name="from" data-cast maxlength="60" autocomplete="off" placeholder="anonymous"></label>
+      <label>To<input name="to" data-cast maxlength="60" required autocomplete="off"></label>
       <label>Song<input name="song" maxlength="80" required autocomplete="off"></label>
       <label>Artist<input name="by" maxlength="60" autocomplete="off"></label>
     </div>
@@ -544,7 +638,7 @@
   const FORM_MSG = 'entry.1689936270';
   const IDLE_ART = 'https://i.etsystatic.com/50459052/r/il/46638d/7030410083/il_794xN.7030410083_dtco.jpg';
   const HOME = 91.4;
-  const LOG_FIRST = 6;
+  const LOG_FIRST = 3;
   const LATE = [0, 5];
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -578,8 +672,8 @@
     late:   ['236,98,128','142,116,232','92,120,214']
   };
   const picked = COLORS[params.get('theme')] ? params.get('theme') : '';
-  let late = null, songColor = null;
-  const paint = () => (songColor || ['--g1', '--g2', '--g3'].map(k => 'rgb(' + root.style.getPropertyValue(k) + ')')).forEach((c, i) => root.style.setProperty('--s' + (i + 1), c));
+  let late = null, songColor = null, vibe = null;
+  const paint = () => (vibe || songColor || ['--g1', '--g2', '--g3'].map(k => 'rgb(' + root.style.getPropertyValue(k) + ')')).forEach((c, i) => root.style.setProperty('--s' + (i + 1), c));
   function colorsOf(img){
     const W = 40, cv = document.createElement('canvas'), x = cv.getContext('2d', { willReadFrequently:true });
     cv.width = cv.height = W;
@@ -895,6 +989,9 @@
       rumors = r;
       tally = t || {};
       drawRumors();
+      readCast();
+      drawNow();
+      drawTexts();
       drawTapes();
       drawSong();
       drawReqs();
@@ -1024,7 +1121,7 @@
     const L = vid ? whoList(vid) : [];
     $('whoSong').textContent = vid && songName.song ? songName.song : 'This song';
     $('whoTop').textContent = L.length ? L[0].split('~')[2] : '\u00A0';
-    $('names').innerHTML = L.length ? L.slice(0, 14).map(id => `<button type="button" class="ls-chip${did(id) ? ' on' : ''}" aria-pressed="${did(id)}" data-who="${esc(id)}">${esc(id.split('~')[2])} <b>${fire(id)}</b></button>`).join('') : `<p class="ls-say">${vid ? 'Nobody’s claimed this one yet.' : 'Play something first.'}</p>`;
+    $('names').innerHTML = L.length ? L.slice(0, 14).map(id => `<button type="button" class="ls-chip${did(id) ? ' on' : ''}" aria-pressed="${did(id)}" data-who="${esc(id)}">${face(id.split('~')[2])}${esc(id.split('~')[2])} <b>${fire(id)}</b></button>`).join('') : `<p class="ls-say">${vid ? 'Nobody’s claimed this one yet.' : 'Play something first.'}</p>`;
   }
   $('feel').onclick = e => {
     const b = e.target.closest('[data-feel]'), k = songKey();
@@ -1133,7 +1230,6 @@
     const ok = () => { $('copyIt').textContent = 'Copied'; setTimeout(() => { $('copyIt').textContent = 'Copy it'; }, 1500); };
     navigator.clipboard ? navigator.clipboard.writeText(draft.value).then(ok, () => draft.select()) : draft.select();
   };
-  drawSong();
 
   const CENTRAL = 21600000, WEEK = 604800000;
   const weekNo = Math.floor((Date.now() - Date.UTC(2026, 11, 21) - CENTRAL) / WEEK);
@@ -1202,7 +1298,7 @@
     if(!p){ box.innerHTML = '<p class="said">The booth’s empty. Go first. We don’t know it’s you.</p>'; return; }
     sinId = p.key;
     const ok = fire(p.key), hell = fire(p.key, 'skull'), all = ok + hell, mineIs = did(p.key) ? 'fire' : did(p.key, 'skull') ? 'skull' : '';
-    box.innerHTML = `<p class="said${p[2].length > 110 ? ' long' : ''}">${esc(p[2])}</p><div class="verdict"><button type="button" class="ls-chip${mineIs === 'fire' ? ' on' : ''}" data-sin="fire" aria-pressed="${mineIs === 'fire'}">😇 forgiven${mineIs ? ' <b>' + ok + '</b>' : ''}</button><button type="button" class="ls-chip${mineIs === 'skull' ? ' on' : ''}" data-sin="skull" aria-pressed="${mineIs === 'skull'}">😈 straight to hell${mineIs ? ' <b>' + hell + '</b>' : ''}</button></div>${mineIs ? `<div class="scale" role="img" aria-label="${Math.round(hell / all * 100)} percent say hell"><i style="width:${ok / all * 100}%"></i></div>` : ''}`;
+    box.innerHTML = `<p class="said${p[2].length > 110 ? ' long' : ''}">${esc(p[2])}</p><div class="verdict"><button type="button" class="ls-chip${mineIs === 'fire' ? ' on' : ''}" data-sin="fire" aria-pressed="${mineIs === 'fire'}">😇 forgiven${mineIs ? ' <b>' + ok + '</b>' : ''}</button><button type="button" class="ls-chip${mineIs === 'skull' ? ' on' : ''}" data-sin="skull" aria-pressed="${mineIs === 'skull'}">😈 to hell${mineIs ? ' <b>' + hell + '</b>' : ''}</button></div>${mineIs ? `<div class="scale" role="img" aria-label="${Math.round(hell / all * 100)} percent say hell"><i style="width:${ok / all * 100}%"></i></div>` : ''}`;
   }
   $('sin').onclick = e => {
     const b = e.target.closest('[data-sin]');
@@ -1237,6 +1333,147 @@
     [...im].forEach((x, i) => x.classList.toggle('on', i === faceAt));
   }
   $('faces').innerHTML = FACES.map((u, i) => `<img src="${u}" alt=""${i ? '' : ' class="on"'}>`).join('');
+
+  const BOARD = 'https://lowsignal.jcink.net/index.php';
+  let cast = [], castBy = {};
+  function readCast(){
+    castBy = {};
+    Object.keys(tally).filter(k => k.startsWith('chr~')).forEach(k => { const p = k.split('~'); if(p[2]) castBy[p[1]] = { name:p[2], img:/^https:\/\//.test(p[3] || '') || /^data:/.test(p[3] || '') ? p[3] : '' }; });
+    cast = Object.values(castBy).sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const faceOf = name => cast.find(x => flat(x.name) === flat(name));
+  const face = (name, big) => { const f = faceOf(name); return f && f.img ? `<img class="mug${big ? ' big' : ''}" src="${esc(f.img)}" alt="" loading="lazy">` : big ? `<span class="mug big">${esc((name || '?').charAt(0).toUpperCase())}</span>` : ''; };
+  function suggest(input){
+    const holder = document.createElement('div');
+    holder.className = 'ls-pick';
+    holder.hidden = true;
+    const host = input.parentNode;
+    host.classList.add('has-pick');
+    host.appendChild(holder);
+    let at = -1, list = [];
+    const shut = () => { holder.hidden = true; at = -1; };
+    const take = i => { input.value = list[i].name; shut(); };
+    const draw = () => {
+      const q = flat(input.value);
+      list = q ? cast.filter(x => flat(x.name).includes(q)).sort((a, b) => flat(b.name).startsWith(q) - flat(a.name).startsWith(q)).slice(0, 5) : [];
+      if(!list.length || (list.length === 1 && flat(list[0].name) === q)){ shut(); return; }
+      holder.innerHTML = list.map((x, i) => `<div data-i="${i}" class="${i === at ? 'on' : ''}">${face(x.name, true)}${esc(x.name)}</div>`).join('');
+      holder.style.left = input.offsetLeft + 'px';
+      holder.style.top = input.offsetTop + input.offsetHeight + 5 + 'px';
+      holder.style.width = Math.max(190, input.offsetWidth) + 'px';
+      holder.hidden = false;
+    };
+    input.addEventListener('input', () => { at = -1; draw(); });
+    input.addEventListener('keydown', e => {
+      if(holder.hidden) return;
+      if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length; draw(); }
+      else if(e.key === 'Enter' && at > -1){ e.preventDefault(); take(at); }
+      else if(e.key === 'Escape'){ e.preventDefault(); shut(); }
+    });
+    input.addEventListener('blur', () => setTimeout(shut, 120));
+    holder.addEventListener('mousedown', e => { const d = e.target.closest('[data-i]'); e.preventDefault(); if(d) take(+d.dataset.i); });
+    holder.addEventListener('click', e => e.preventDefault());
+  }
+  document.querySelectorAll('[data-cast]').forEach(suggest);
+
+  const since = t => { const s = Date.now() / 1000 - t; return s < 3600 ? Math.max(1, Math.floor(s / 60)) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' hr ago' : s < 172800 ? 'yesterday' : Math.floor(s / 86400) + ' days ago'; };
+  function drawNow(){
+    const seenT = {}, L = Object.keys(tally).filter(k => k.startsWith('now~')).map(k => k.split('~')).filter(p => p[3] && p[4]).sort((a, b) => b[1] - a[1]).filter(p => { const k = p[2] + p[3]; if(seenT[k]) return false; return seenT[k] = true; }).slice(0, 6);
+    $('nowList').innerHTML = L.length ? L.map(p => `<li>${face(p[3], true)}<a href="${BOARD}?showtopic=${+p[2]}&view=getlastpost" target="_blank" rel="noopener"><b>${esc(p[3])}</b> posted in <b>${esc(p[4])}</b><small>${since(+p[1])}</small></a></li>`).join('') : '<li class="solo">Quiet on the board. Suspiciously quiet.</li>';
+  }
+
+  const TEXTS = [
+    'you left your jacket at my place. also your wife called',
+    'i know what you did with the car',
+    'is this still your number? don’t lie',
+    'she’s here. she’s asking about you. what do i say',
+    'you up?',
+    'so are we not going to talk about the wedding',
+    'i found the other phone',
+    'he knows. act normal at dinner',
+    'come outside',
+    'i told them it was me. you owe me forever',
+    'why is there a picture of you in my brother’s wallet',
+    'i’m at the airport. ask me to stay and i’ll stay',
+    'wrong person. unless?',
+    'you said you quit',
+    'whose toothbrush is this',
+    'i saw the way you looked at him tonight',
+    'delete this after you read it. thursday, same place, bring cash',
+    'my therapist says i should tell you, so. hi. it was me',
+    'you still have my key',
+    'did you mean it or were you drunk',
+    'they moved the body. call me',
+    'i’m in your parking spot and i’m not moving until we talk',
+    'your ex is on a date with my ex. they look happy. get over here',
+    'happy birthday. i know i’m not supposed to text you',
+    'who else did you tell',
+    'i can hear you through the wall. just so you know',
+    'the dog’s fine. everything else is on fire',
+    'was any of it real',
+    'your mother added me. what did you tell her',
+    'i’ve got two tickets and nobody to be mad at. you in?',
+    'you’re trending and it’s not good',
+    'stop liking my photos if you’re not going to say anything',
+    'he proposed. i haven’t answered. talk me out of it',
+    'i’m wearing your shirt and i’m still mad',
+    'we agreed. one night. so why are you outside',
+    'somebody told her. was it you?',
+    'i lied about the baby',
+    'there’s a man at my door who says he’s you',
+    'if i call will you pick up',
+    'don’t come home yet'
+  ];
+  const theText = TEXTS[((weekNo % TEXTS.length) + TEXTS.length) % TEXTS.length];
+  $('txtIn').textContent = theText;
+  let allTxt = false;
+  function drawTexts(){
+    const L = Object.keys(tally).filter(k => k.startsWith('txt~' + weekNo + '~') && fire(k) > 0).map(k => Object.assign(k.split('~'), { key:k })).filter(p => p[2] && p[3]).sort((a, b) => fire(b.key) - fire(a.key));
+    $('txtOut').innerHTML = L.length ? (allTxt ? L : L.slice(0, 3)).map(p => `<li><div class="bub">${esc(p[2])}</div><div class="who">${face(p[3])}${esc(p[3])}<button type="button" class="ls-chip${did(p.key) ? ' on' : ''}" data-txt="${esc(p.key)}" aria-pressed="${did(p.key)}" aria-label="like this reply">♥ <b>${fire(p.key)}</b></button></div></li>`).join('') : '<li class="solo">Left on read by everybody so far.</li>';
+    $('txtMore').hidden = allTxt || L.length < 4;
+  }
+  $('txtMore').onclick = () => { allTxt = true; drawTexts(); };
+  $('txtOut').onclick = e => { const b = e.target.closest('[data-txt]'); if(b) tap(b.dataset.txt, 'fire', drawTexts); };
+  $('txtForm').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target, b = f.querySelector('.ls-btn'), out = $('txtSay'), text = c(squish(f.elements.reply.value), 200), who = c(squish(f.elements.who.value), 40);
+    if(!text || !who) return;
+    b.disabled = true;
+    out.textContent = 'typing…';
+    const id = ['txt', weekNo, text, who].join('~');
+    vote(id, 'fire', 'add').then(t => {
+      if(!t || !t[id]) throw 0;
+      tally = t;
+      mark(id, 'fire', true);
+      f.elements.reply.value = '';
+      out.textContent = 'Delivered.';
+      allTxt = true;
+      drawTexts();
+    }).catch(() => { out.textContent = 'Not delivered. Try it again.'; }).then(() => { b.disabled = false; });
+  };
+
+  const VIBES = [['the song’s colors', null], ['pink haze', ['hsl(330 85% 68%)', 'hsl(285 70% 64%)', 'hsl(12 88% 68%)']], ['red room', ['hsl(352 80% 58%)', 'hsl(18 86% 58%)', 'hsl(332 70% 54%)']], ['deep sea', ['hsl(196 80% 58%)', 'hsl(226 78% 66%)', 'hsl(168 66% 54%)']], ['acid', ['hsl(74 82% 58%)', 'hsl(148 66% 54%)', 'hsl(48 92% 60%)']], ['moonlight', ['hsl(222 62% 72%)', 'hsl(256 56% 70%)', 'hsl(200 46% 66%)']]];
+  let vibeAt = Math.min(VIBES.length - 1, +store.get('lsr-vibe') || 0);
+  function setVibe(i){
+    vibeAt = i;
+    vibe = VIBES[i][1];
+    store.set('lsr-vibe', i);
+    $('lampWord').textContent = VIBES[i][0];
+    paint();
+  }
+  $('lamp').onclick = () => setVibe((vibeAt + 1) % VIBES.length);
+  setVibe(vibeAt);
+
+  setInterval(() => {
+    if(document.hidden || !rumors.length || document.querySelector('dialog[open]')) return;
+    Promise.all([getRumors(), getTally()]).then(([r, t]) => {
+      const fresh = r[0] && r[0].id !== rumors[0].id;
+      tally = t || tally;
+      readCast();
+      if(fresh){ rumors = r; drawRumors(); }
+      drawNow(); drawTexts(); drawReqs(); drawSong(); drawStory(false);
+    }).catch(() => {});
+  }, 90000);
 
   function wire(dlg, btn, send){
     const form = dlg.querySelector('form'), go = form.querySelector('.ls-btn'), out = form.querySelector('.out');
@@ -1309,6 +1546,7 @@
     }).catch(() => { say('That didn’t go through. Try it again.'); again(); });
   });
 
+  drawSong();
   refresh();
 })();
 </script>
