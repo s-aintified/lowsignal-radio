@@ -1336,9 +1336,10 @@
 
   const BOARD = 'https://lowsignal.jcink.net/index.php';
   let cast = [], castBy = {};
+  const cap = s => String(s).replace(/(^|[\s(-])(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
   function readCast(){
     castBy = {};
-    Object.keys(tally).filter(k => k.startsWith('chr~')).forEach(k => { const p = k.split('~'); if(p[2]) castBy[p[1]] = { name:p[2], img:/^https:\/\//.test(p[3] || '') || /^data:/.test(p[3] || '') ? p[3] : '' }; });
+    Object.keys(tally).filter(k => k.startsWith('chr~')).forEach(k => { const p = k.split('~'); if(p[2]) castBy[p[1]] = { name:cap(p[2]), img:/^https:\/\//.test(p[3] || '') || /^data:/.test(p[3] || '') ? p[3] : '' }; });
     cast = Object.values(castBy).sort((a, b) => a.name.localeCompare(b.name));
   }
   const faceOf = name => cast.find(x => flat(x.name) === flat(name));
@@ -1378,8 +1379,8 @@
 
   const since = t => { const s = Date.now() / 1000 - t; return s < 3600 ? Math.max(1, Math.floor(s / 60)) + ' min ago' : s < 86400 ? Math.floor(s / 3600) + ' hr ago' : s < 172800 ? 'yesterday' : Math.floor(s / 86400) + ' days ago'; };
   function drawNow(){
-    const seenT = {}, L = Object.keys(tally).filter(k => k.startsWith('now~')).map(k => k.split('~')).filter(p => p[3] && p[4]).sort((a, b) => b[1] - a[1]).filter(p => { const k = p[2] + p[3]; if(seenT[k]) return false; return seenT[k] = true; }).slice(0, 6);
-    $('nowList').innerHTML = L.length ? L.map(p => `<li>${face(p[3], true)}<a href="${BOARD}?showtopic=${+p[2]}&view=getlastpost" target="_blank" rel="noopener"><b>${esc(p[3])}</b> posted in <b>${esc(p[4])}</b><small>${since(+p[1])}</small></a></li>`).join('') : '<li class="solo">Quiet on the board. Suspiciously quiet.</li>';
+    const seenT = {}, L = Object.keys(tally).filter(k => k.startsWith('now~')).map(k => k.split('~')).filter(p => p[3] && p[4]).sort((a, b) => b[1] - a[1]).filter(p => { const k = p[2] + p[3]; if(seenT[k] || (cast.length && !faceOf(p[3]))) return false; return seenT[k] = true; }).slice(0, 6);
+    $('nowList').innerHTML = L.length ? L.map(p => `<li>${face(p[3], true)}<a href="${BOARD}?showtopic=${+p[2]}&view=getlastpost" target="_blank" rel="noopener"><b>${esc(cap(p[3]))}</b> posted in <b>${esc(p[4])}</b><small>${since(+p[1])}</small></a></li>`).join('') : '<li class="solo">Quiet on the board. Suspiciously quiet.</li>';
   }
 
   const TEXTS = [
