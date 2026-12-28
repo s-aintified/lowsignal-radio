@@ -151,6 +151,11 @@
   .ls-who .names{ display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start; flex:1; min-height:92px; }
   .ls-line{ display:flex; gap:8px; margin-top:16px; }
   .ls-line input{ flex:1; min-width:0; min-height:44px; padding:10px 15px; border:1px solid var(--ink-soft); border-radius:24px; background:var(--hair); font-size:16px; }
+  #whoRow i{ display:none; align-self:center; font:700 22px/1 'Caveat',cursive; color:var(--s1); }
+  #whoRow [name="with"]{ display:none; }
+  #whoRow.two i,#whoRow.two [name="with"]{ display:block; }
+  .pairbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+  .mug + .mug{ margin-left:-13px; box-shadow:0 0 0 2px #17161B; }
   .ls-say{ font-size:15px; color:var(--ink-soft); margin:0; }
 
   .ls-write .ask{ margin:0 0 18px; font:600 27px/1.32 'Oswald',sans-serif; text-wrap:pretty; min-height:2.64em; }
@@ -493,9 +498,12 @@
 <!-- START: this song is so -->
     <section class="ls-panel ls-who o2" aria-labelledby="whoHead">
       <h2 id="whoHead"><span id="whoSong">This song</span> is so <em id="whoTop">&nbsp;</em></h2>
-      <p class="ls-sub">Every song gets its own answer. Name a character, or tap to agree.</p>
+      <p class="ls-sub">Every song gets its own answer. Name a character or a couple, or tap to agree.</p>
       <div class="names" id="names"></div>
-      <form class="ls-line" id="whoForm"><input name="who" data-cast maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><button class="ls-btn">It’s them</button></form>
+      <form id="whoForm">
+        <div class="ls-line" id="whoRow"><input name="who" data-cast maxlength="40" required autocomplete="off" aria-label="character name" placeholder="character name"><i aria-hidden="true">&amp;</i><input name="with" data-cast maxlength="40" autocomplete="off" aria-label="second character" placeholder="and who?"></div>
+        <div class="pairbar"><button type="button" class="ls-quiet" id="pairBtn" aria-pressed="false">it’s a couple</button><button class="ls-btn" id="whoGo">It’s them</button></div>
+      </form>
     </section>
 <!-- END: this song is so -->
 
@@ -1121,7 +1129,7 @@
     const L = vid ? whoList(vid) : [];
     $('whoSong').textContent = vid && songName.song ? songName.song : 'This song';
     $('whoTop').textContent = L.length ? L[0].split('~')[2] : '\u00A0';
-    $('names').innerHTML = L.length ? L.slice(0, 14).map(id => `<button type="button" class="ls-chip${did(id) ? ' on' : ''}" aria-pressed="${did(id)}" data-who="${esc(id)}">${face(id.split('~')[2])}${esc(id.split('~')[2])} <b>${fire(id)}</b></button>`).join('') : `<p class="ls-say">${vid ? 'Nobody’s claimed this one yet.' : 'Play something first.'}</p>`;
+    $('names').innerHTML = L.length ? L.slice(0, 14).map(id => `<button type="button" class="ls-chip${did(id) ? ' on' : ''}" aria-pressed="${did(id)}" data-who="${esc(id)}">${id.split('~')[2].split(' & ').map(n => face(n)).join('')}${esc(id.split('~')[2])} <b>${fire(id)}</b></button>`).join('') : `<p class="ls-say">${vid ? 'Nobody’s claimed this one yet.' : 'Play something first.'}</p>`;
   }
   $('feel').onclick = e => {
     const b = e.target.closest('[data-feel]'), k = songKey();
@@ -1133,13 +1141,23 @@
     const b = e.target.closest('[data-who]');
     if(b) tap(b.dataset.who, 'fire', () => { drawSong(); });
   };
+  const caps = s => s.replace(/(^|\s)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase());
+  $('pairBtn').onclick = () => {
+    const on = $('whoRow').classList.toggle('two'), f = $('whoForm').elements;
+    $('pairBtn').textContent = on ? 'just one person' : 'it’s a couple';
+    $('pairBtn').setAttribute('aria-pressed', on);
+    f.with.required = on;
+    if(!on) f.with.value = '';
+    (on && f.who.value ? f.with : f.who).focus();
+  };
   $('whoForm').onsubmit = e => {
     e.preventDefault();
-    const box = e.target.elements.who, name = c(squish(box.value), 40);
-    if(!name || !vid) return;
-    const same = whoList(vid).find(k => flat(k.split('~')[2]) === flat(name)), id = same || ['who', vid, name.replace(/(^|\s)(\p{Ll})/gu, (m, a, b) => a + b.toUpperCase())].join('~');
-    box.value = '';
-    if(!did(id)) tap(id, 'fire', () => { drawSong(); });
+    const f = e.target.elements, L = [f.who.value].concat($('whoRow').classList.contains('two') ? f.with.value : []).map(s => caps(c(squish(s).split('&').join('and'), 40)));
+    if(!vid || L.some(s => !s)) return;
+    const name = (L[1] && flat(L[0]) !== flat(L[1]) ? L.sort((a, b) => a.localeCompare(b)) : [L[0]]).join(' & ');
+    const same = whoList(vid).find(k => flat(k.split('~')[2]) === flat(name) && k.includes(' & ') === name.includes(' & ')), id = same || ['who', vid, name].join('~');
+    f.who.value = f.with.value = '';
+    if(!did(id)) tap(id, 'fire', drawSong);
   };
 
   const PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>';
