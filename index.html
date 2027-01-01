@@ -897,7 +897,26 @@
       height:'200', width:'200',
       playerVars:{ autoplay:0, controls:0, modestbranding:1, rel:0, playsinline:1, enablejsapi:1, origin:location.origin, listType:'playlist', list:PLAYLIST_ID, loop:1 },
       events:{
-        onReady(){ ready = true; loud(); showTrack(); setTimeout(warm, 1200); },
+                onReady(){
+          let tries = 0;
+          const wait = setInterval(() => {
+            const mix = (yt.getPlaylist() || []).slice();
+            if(!mix.length && ++tries < 50) return;
+            clearInterval(wait);
+            if(mix.length){
+              for(let i = mix.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [mix[i], mix[j]] = [mix[j], mix[i]]; }
+              let at = Math.max(0, mix.findIndex(id => !dud(id)));
+              yt.getPlaylist = () => mix;
+              yt.getPlaylistIndex = () => at;
+              yt.playVideoAt = i => { at = i; yt.loadVideoById(mix[i]); };
+              yt.nextVideo = () => yt.playVideoAt((at + 1) % mix.length);
+              yt.loadPlaylist = o => { at = o.index || 0; yt.loadVideoById({ videoId:mix[at], startSeconds:o.startSeconds || 0 }); };
+              yt.setLoop(false);
+              yt.cueVideoById(mix[at]);
+            }
+            ready = true; loud(); showTrack(); setTimeout(warm, 1200);
+          }, 200);
+        },
         onStateChange:onState,
         onError
       }
